@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asadbek Murodov — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --cream: #ede7d5;
+    --accent: #c8903a;
+    --accent-light: #e8c88a;
+    --muted: #6b6258;
+    --line: rgba(13,13,13,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 48px auto;
+    padding: 0 24px 80px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 24px;
+    padding-bottom: 32px;
+    border-bottom: 2.5px solid var(--ink);
+    margin-bottom: 48px;
+  }
+
+  .name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 9vw, 88px);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -2px;
+    color: var(--ink);
+  }
+
+  .name span {
+    color: var(--accent);
+  }
+
+  .contact-block {
+    text-align: right;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+  }
+
+  .contact-block a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 32px;
+    margin-bottom: 52px;
+    align-items: start;
+  }
+
+  .section-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding-top: 4px;
+    font-weight: 400;
+  }
+
+  .about-text {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink);
+    font-weight: 300;
+    max-width: 600px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--line);
+    margin-bottom: 48px;
+  }
+
+  /* ── TWO-COL SECTION ── */
+  .two-col-section {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 32px;
+    margin-bottom: 52px;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .skill-tag {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    border-radius: 2px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .skill-tag:hover {
+    background: var(--accent-light);
+    border-color: var(--accent);
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 40px;
+  }
+
+  .exp-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    color: var(--ink);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--accent-light);
+  }
+
+  .exp-item ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .exp-item ul li {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--muted);
+    padding: 5px 0 5px 14px;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .exp-item ul li:last-child { border-bottom: none; }
+
+  .exp-item ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 11px;
+    top: 7px;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .project-card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    padding: 24px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent);
+  }
+
+  .project-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+
+  .project-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .project-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .edu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+    gap: 16px;
+  }
+
+  .edu-item:last-child { border-bottom: none; }
+
+  .edu-school {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .edu-detail {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .edu-year {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+    white-space: nowrap;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── LANGUAGES ── */
+  .lang-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .lang-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 120px;
+  }
+
+  .lang-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .lang-level {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .lang-bar {
+    height: 3px;
+    background: var(--cream);
+    border-radius: 2px;
+    overflow: hidden;
+    width: 100px;
+    margin-top: 4px;
+  }
+
+  .lang-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  /* ── FOOTER LINE ── */
+  .footer {
+    margin-top: 64px;
+    padding-top: 20px;
+    border-top: 2px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .footer .gold-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    .header { grid-template-columns: 1fr; }
+    .contact-block { text-align: left; }
+    .about, .two-col-section { grid-template-columns: 1fr; }
+    .section-label { margin-bottom: -16px; }
+    .exp-grid, .projects-grid { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    body { background: white; }
+    body::before { display: none; }
+    .page { margin: 0; padding: 24px; }
+    .project-card:hover { transform: none; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="name">
+      ASADBEK<br><span>MURODOV</span>
+    </div>
+    <div class="contact-block">
+      26, 13, Birlik St., Tashkent City<br>
+      <a href="mailto:asadbekmurodov241108@gmail.com">asadbekmurodov241108@gmail.com</a><br>
+      <a href="tel:+998919514108">+998 91 951 41 08</a>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <div class="about">
+    <div class="section-label">About Me</div>
+    <p class="about-text">
+      Motivated high school student with strong leadership experience in organizing academic initiatives and leading student communities of 100+ participants. Interested in combining computer science and business to develop innovative, education-focused solutions.
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SKILLS -->
+  <div class="two-col-section">
+    <div class="section-label">Skills</div>
+    <div class="skills-grid">
+      <span class="skill-tag">Leadership</span>
+      <span class="skill-tag">Teamwork</span>
+      <span class="skill-tag">Communication</span>
+      <span class="skill-tag">Problem Solving</span>
+      <span class="skill-tag">Critical Thinking</span>
+      <span class="skill-tag">Programming</span>
+      <span class="skill-tag">Content Creation</span>
+      <span class="skill-tag">Video Editing</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- EXPERIENCE -->
+  <div class="two-col-section">
+    <div class="section-label">Experience &amp; Leadership</div>
+    <div class="exp-grid">
+
+      <div class="exp-item">
+        <h3>Media &amp; Social Media Coordinator</h3>
+        <ul>
+          <li>Managed and produced school media content (videos, photos, posts)</li>
+          <li>Increased student engagement to 1000+ participants</li>
+          <li>Promoted school events and improved communication within the student community</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <h3>Volunteering</h3>
+        <ul>
+          <li>Participated in Eco Marathon (8th–10th seasons), contributing to environmental awareness</li>
+          <li>Volunteered in community-based events, supporting organization and coordination</li>
+          <li>Contributed approximately 30–50 hours of community service</li>
+        </ul>
+      </div>
+
+      <div class="exp-item" style="grid-column: 1 / -1;">
+        <h3>Organizer &amp; Moderator</h3>
+        <ul style="display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px;">
+          <li>Founded and led an intellectual club with 100+ active participants</li>
+          <li>Organized weekly sessions to develop critical thinking and teamwork</li>
+          <li>Prepared discussion questions and moderated debates</li>
+          <li>Served as President of the Student Council, coordinating student initiatives</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PROJECTS -->
+  <div class="two-col-section">
+    <div class="section-label">Projects</div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <span class="project-tag">EdTech Concept</span>
+        <h3>VEEK – Virtual Education</h3>
+        <p>Developed a concept for an online education platform connecting students with mentors. Focused on improving access to learning opportunities through technology.</p>
+      </div>
+
+      <div class="project-card">
+        <span class="project-tag">Educational Competition</span>
+        <h3>Zakovat Competition Project</h3>
+        <p>Organized weekly intellectual games for 60+ lyceum students to sharpen analytical thinking and foster a culture of academic excellence.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- EDUCATION -->
+  <div class="two-col-section">
+    <div class="section-label">Education</div>
+    <div class="edu-list">
+      <div class="edu-item">
+        <div>
+          <div class="edu-school">Academic Lyceum of Tashkent University of Information Technologies</div>
+          <div class="edu-detail">Exact Sciences</div>
+        </div>
+        <span class="edu-year">2024 — 2026</span>
+      </div>
+      <div class="edu-item">
+        <div>
+          <div class="edu-school">Specialized Boarding School under Presidential School System (PSSA)</div>
+          <div class="edu-detail">Exact Sciences</div>
+        </div>
+        <span class="edu-year">2022 — 2024</span>
+      </div>
+      <div class="edu-item">
+        <div>
+          <div class="edu-school">1st State Specialized Boarding School</div>
+          <div class="edu-detail">Exact Sciences</div>
+        </div>
+        <span class="edu-year">2021 — 2022</span>
+      </div>
+      <div class="edu-item">
+        <div>
+          <div class="edu-school">5th State Specialized Boarding School</div>
+          <div class="edu-detail">Exact Sciences</div>
+        </div>
+        <span class="edu-year">2015 — 2021</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- LANGUAGES -->
+  <div class="two-col-section">
+    <div class="section-label">Languages</div>
+    <div class="lang-row">
+      <div class="lang-item">
+        <span class="lang-name">Uzbek</span>
+        <span class="lang-level">Native</span>
+        <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+      </div>
+      <div class="lang-item">
+        <span class="lang-name">English</span>
+        <span class="lang-level">B2 Upper-Intermediate · IELTS 6.0</span>
+        <div class="lang-bar"><div class="lang-fill" style="width:72%"></div></div>
+      </div>
+      <div class="lang-item">
+        <span class="lang-name">German</span>
+        <span class="lang-level">A2 Elementary</span>
+        <div class="lang-bar"><div class="lang-fill" style="width:25%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>Curriculum Vitae</span>
+    <span class="gold-dot"></span>
+    <span>Asadbek Murodov · 2025</span>
+  </div>
+
+</div>
+</body>
+</html>
